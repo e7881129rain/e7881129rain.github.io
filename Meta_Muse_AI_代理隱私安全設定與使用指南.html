@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head><script type='text/javascript' nonce='MqqRqloIK3xUHOaapRG+/g==' src='https://contribution.usercontent.google.com/L8fsUvKtDoEV-MXxYpXVyYWps3WdsExmQCbyXpVZAvsEPeMz8QmpRYWzFpbE3K2jvf4n67VTFTMeBa8crpZu0QA_XKPpYwQ6eqeyUCtRNo4uXwi5fMgOfL_Q-omh9FnHYJzcPI9I4VxZzIiHiY-wg7RCaVr9rvMYrhT5tvhYlMEQQ0ljWo3N5QvrcTl74D1aDMLU7PMLTX9j_nzOsRJtZa5bWtZyTOOYyvGUMdM0pj9KvedMpTYqoU6boz1ZvK8ZPvM5b5Ujk-QvTU3MNql5yd9XXkO-wDdbmZjXW1frr2dGWXqJWgpz0no7IeRZzQhREaoDT6vSWtf7jnv9inrBFXERrK75nl7DboXfNNtppFk9wdyotHCUw2ulMyHICVF1rkQmfBi-YL4W7OoQNxQHFOwhVvekMGib7lvKOCIul_Q3BOu5AbaYJ4mMuvawg8yoZhHgQlvq5u47GQrws4stC5bK1nLeChANVFpxcd4h813sP9zSK_ZxYe6LlC1UYoscrg84i-cM1OmVwUP62N4tNCLWvSREql96EEeenJ7q1JGQyZmwEvNYPpNXqTfy0EKs4sgyY3GZAJdqc2EJkqyqHQbcNeyiw1s3M9qawGA1NFkN8ft2v-CF9EMDS4QrtWxZLDkAZ5Tjfq_PaU06jBHS-kdwweLnTjNq0gQvVUDuXEKBqaZrpjfqebAMT1QsKNWbSIeWbKc54CUCz7osQsLOppOg-Mz-5I_4VW2gvfHTRLU1R44axNfeoSQmS-0NZFBPz0zwylIuuhxAhNdXOlRWMLbEHu01J6U-ACau4mSq71bZpH280nRZAZC7_GYPP4oDCTRxDqg0LYpbovoEw6Isz3xyDlXKBvr9tBulhsKEl2I3'></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="handbook">
+<title>Meta Muse AI 代理資安防護實務指南</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;family=Public+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* Page and surfaces (Handbook) */
+  --background: #ffffff;
+  --surface-container-low: #f3f2f1;
+  --surface-container: #e8e7e5;
+  --surface-container-high: #dbdad9;
+
+  /* Ink */
+  --on-surface: #0b0c0c;
+  --on-surface-variant: #505a5f;
+
+  /* Rules */
+  --outline: #0b0c0c;
+  --outline-variant: #b1b4b6;
+
+  /* Accents */
+  --primary: #162e51;
+  --on-primary: #ffffff;
+  --primary-hover: #0f223d;
+  --primary-container: #d2e2f1;
+  --on-primary-container: #0c2d4a;
+  --secondary: #4c2c92;
+  --tertiary: #1a569e;
+  --error: #d4351c;
+  --on-error: #ffffff;
+  --error-container: #fceae8;
+  --positive: #00703c;
+  --on-positive: #ffffff;
+  --positive-container: #e6f4ec;
+  --warning: #944a00;
+  --warning-bar: #c75a0a;
+  --warning-container: #fdf2e6;
+
+  /* Data series */
+  --data-1: #1a569e;
+  --data-2: #c75a0a;
+  --data-3: #28a197;
+  --data-4: #4c2c92;
+  --data-context: #b1b4b6;
+
+  /* Fonts -- CJK listed first */
+  --font-headline: 'Noto Sans TC', 'Public Sans', sans-serif;
+  --font-body: 'Noto Sans TC', 'Public Sans', sans-serif;
+  --font-label: 'Noto Sans TC', 'Public Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Noto Sans TC', monospace;
+
+  /* Shape -- Handbook square */
+  --rounded: 0;
+  --rounded-lg: 0;
+  --rounded-full: 0;
+
+  /* Style effects */
+  --top-index-rule: 6px solid var(--primary);
+  --inset-rule: 5px solid var(--tertiary);
+  --inset-rule-error: 5px solid var(--error);
+  --inset-rule-positive: 5px solid var(--positive);
+  --inset-rule-warning: 5px solid var(--warning-bar);
+  --button-ledge-primary: #091526;
+  --button-ledge-secondary: #858686;
+  --button-ground: 0 2px 0 var(--button-ledge-primary);
+  --button-ground-secondary: 0 2px 0 var(--button-ledge-secondary);
+  --focus-yellow: #ffdd00;
+  --focus-ring: 3px solid var(--focus-yellow);
+  --focus-bar: inset 0 0 0 2px var(--on-surface);
+  --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+  --focus: var(--primary);
+
+  /* Type scale -- Narrative */
+  --display-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+  --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.875rem);
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  max-width: 1080px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Handbook Top Index Header */
+.index-header {
+  border-top: var(--top-index-rule);
+  border-bottom: 1px solid var(--on-surface);
+  padding: var(--space-sm) 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  color: var(--on-surface);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.index-header__meta {
+  color: var(--on-surface-variant);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+  font-family: var(--font-headline);
+  color: var(--on-surface);
+  margin: 0;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.hero-title {
+  font-size: var(--display-size);
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: var(--space-md);
+}
+.hero-lede {
+  font-size: var(--subhead-size);
+  line-height: 1.6;
+  color: var(--on-surface);
+  max-width: 65ch;
+  margin: 0 0 var(--space-lg) 0;
+}
+.section-heading-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  border-top: 2px solid var(--on-surface);
+  padding-top: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.section-title {
+  font-size: var(--headline-size);
+  font-weight: 900;
+  line-height: 1.2;
+}
+.subhead {
+  font-size: var(--subhead-size);
+  font-weight: 700;
+  line-height: 1.35;
+  margin: var(--space-lg) 0 var(--space-sm) 0;
+}
+.prose {
+  max-width: 68ch;
+  margin: 0 0 var(--space-md) 0;
+}
+.caption {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+/* Step Badge */
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Inset Callouts */
+.inset {
+  border-left: var(--inset-rule);
+  background: var(--surface-container-low);
+  padding: var(--space-md) var(--space-lg);
+  margin: var(--space-md) 0;
+}
+.inset--error {
+  border-left: var(--inset-rule-error);
+  background: var(--error-container);
+}
+.inset--positive {
+  border-left: var(--inset-rule-positive);
+  background: var(--positive-container);
+}
+.inset--warning {
+  border-left: var(--inset-rule-warning);
+  background: var(--warning-container);
+}
+.inset__title {
+  font-weight: 700;
+  margin: 0 0 var(--space-xs) 0;
+  color: var(--on-surface);
+}
+.inset--error .inset__title { color: var(--error); }
+.inset--positive .inset__title { color: var(--positive); }
+.inset--warning .inset__title { color: var(--warning); }
+
+/* Key Figure Strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+  margin: var(--space-lg) 0;
+}
+.kpi-tile {
+  border-left: var(--inset-rule);
+  background: var(--surface-container-low);
+  padding: var(--space-md);
+}
+.kpi-tile--positive { border-left: var(--inset-rule-positive); }
+.kpi-tile--warning { border-left: var(--inset-rule-warning); }
+.kpi-tile__label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-xs) 0;
+}
+.kpi-tile__value {
+  font-size: var(--headline-size);
+  font-weight: 900;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  margin: 0 0 var(--space-xs) 0;
+}
+.kpi-tile__desc {
+  font-size: var(--label-size);
+  color: var(--on-surface);
+  margin: 0;
+}
+
+/* Progress meter bar (Handbook flat) */
+.meter-track {
+  width: 100%;
+  height: 10px;
+  background: var(--surface-container);
+  margin-top: var(--space-sm);
+  overflow: hidden;
+}
+.meter-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--primary);
+  transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+.meter-fill--complete {
+  background: var(--positive);
+}
+
+/* Buttons */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 0;
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  box-shadow: var(--button-ground);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.button:hover { background: var(--primary-hover); }
+.button:active { transform: translateY(2px); box-shadow: none; }
+.button:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+.button--secondary {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  box-shadow: var(--button-ground-secondary);
+}
+.button--secondary:hover { background: var(--surface-container); }
+.button--secondary[aria-pressed="true"] {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+.button--danger-armed {
+  background: var(--error);
+  color: var(--on-error);
+  box-shadow: var(--button-ground);
+}
+.button--danger-armed:hover { background: var(--error); }
+
+.button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.check-item__input:focus-visible + .check-item__box {
+  outline: var(--focus-ring);
+  outline-offset: 0;
+  box-shadow: var(--focus-bar);
+}
+
+/* Links */
+a {
+  color: var(--tertiary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 3px;
+}
+a:visited {
+  color: var(--secondary);
+}
+a:focus-visible {
+  outline: none;
+  background: var(--focus-yellow);
+  color: var(--on-surface);
+  text-decoration: none;
+  box-shadow: var(--focus-underline);
+}
+
+/* In-page Navigation Index */
+.toc-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-md) 0;
+  border-top: 1px solid var(--outline-variant);
+}
+.toc-list li {
+  border-bottom: 1px solid var(--outline-variant);
+}
+.toc-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+  min-height: 44px;
+  text-decoration: none;
+  color: var(--on-surface);
+}
+.toc-link:visited { color: var(--on-surface); }
+.toc-link__title {
+  color: var(--tertiary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 700;
+}
+.toc-link:hover .toc-link__title {
+  text-decoration-thickness: 3px;
+}
+.toc-link__desc {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+/* Status Tags */
+.tag {
+  display: inline-block;
+  padding: 2px var(--space-sm);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-radius: var(--rounded-full);
+  white-space: nowrap;
+}
+.tag--danger {
+  background: var(--error-container);
+  color: var(--error);
+}
+.tag--warning {
+  background: var(--warning-container);
+  color: var(--warning);
+}
+.tag--positive {
+  background: var(--positive-container);
+  color: var(--positive);
+}
+
+/* Code / Path Pill */
+.path-code {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  background: var(--surface-container-low);
+  padding: 2px 6px;
+  border: 1px solid var(--outline-variant);
+  color: var(--on-surface);
+  word-break: break-word;
+}
+
+/* Interactive Checklist Rows */
+.checklist-group {
+  border-top: 1px solid var(--outline-variant);
+  margin: var(--space-md) 0;
+}
+.check-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: start;
+  padding: var(--space-md) var(--space-sm);
+  border-bottom: 1px solid var(--outline-variant);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.check-item:hover {
+  background: var(--surface-container-low);
+}
+.check-item--checked {
+  background: var(--surface-container-low);
+}
+.check-item__control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -10px 0 -10px -10px;
+}
+.check-item__input {
+  position: absolute;
+  opacity: 0;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  cursor: pointer;
+}
+.check-item__box {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--outline);
+  background: var(--background);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--on-primary);
+  pointer-events: none;
+}
+.check-item__input:checked + .check-item__box {
+  background: var(--positive);
+  border-color: var(--positive);
+}
+.check-item__title {
+  font-weight: 700;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xs);
+}
+.check-item--checked .check-item__title-text {
+  color: var(--positive);
+}
+.check-item__detail {
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+/* Data Table (Handbook: no vertical lines, grey row dividers) */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: var(--space-md) 0;
+  border-top: 2px solid var(--on-surface);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9375rem;
+}
+th {
+  font-family: var(--font-label);
+  font-weight: 700;
+  padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+  border-bottom: 2px solid var(--on-surface);
+  color: var(--on-surface);
+  vertical-align: bottom;
+}
+td {
+  padding: var(--space-md) var(--space-md) var(--space-md) 0;
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+}
+.td-check {
+  width: 56px;
+  padding-right: var(--space-sm);
+}
+
+/* Interactive Container Wrapper */
+.card-wrapper {
+  container-type: inline-size;
+}
+
+/* Two-column asymmetric layout for decision simulator and prompt builder */
+.split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  margin: var(--space-md) 0;
+}
+@container (min-width: 700px) {
+  .split-grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
+    align-items: start;
+  }
+}
+
+.option-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-sm);
+}
+.option-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-md);
+  background: var(--background);
+  border: 2px solid var(--outline-variant);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.option-btn:hover {
+  background: var(--surface-container-low);
+  border-color: var(--outline);
+}
+.option-btn[aria-pressed="true"] {
+  background: var(--primary-container);
+  border-color: var(--primary);
+  border-left: var(--inset-rule);
+}
+.option-btn:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 0;
+  box-shadow: var(--focus-bar);
+}
+.option-btn__title {
+  font-weight: 700;
+  color: var(--on-surface);
+  margin-bottom: 2px;
+}
+.option-btn__sub {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+/* Prompt Copy Box */
+.prompt-card {
+  border-left: var(--inset-rule);
+  background: var(--surface-container-low);
+  padding: var(--space-md) var(--space-lg);
+  margin-bottom: var(--space-md);
+}
+.prompt-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+.prompt-card__label {
+  font-weight: 700;
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+.prompt-card__code {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  background: var(--background);
+  border: 1px solid var(--outline-variant);
+  padding: var(--space-sm) var(--space-md);
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Form Inputs (Handbook: white, 2px --outline border, label above) */
+.field-group {
+  margin-bottom: var(--space-md);
+}
+.field-label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: var(--space-xs);
+  color: var(--on-surface);
+}
+.field-hint {
+  display: block;
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin-bottom: var(--space-xs);
+}
+.text-input, .select-input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--background);
+  border: 2px solid var(--outline);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+}
+.select-input {
+  padding-right: var(--space-xl);
+}
+
+/* Summary List (key left, value right, grey hairline) */
+.summary-list {
+  border-top: 1px solid var(--outline-variant);
+  margin: var(--space-md) 0;
+}
+.summary-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 0.4fr) minmax(0, 1fr);
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--outline-variant);
+}
+.summary-row__key {
+  font-weight: 700;
+  color: var(--on-surface);
+}
+.summary-row__val {
+  color: var(--on-surface);
+}
+
+/* Collapsible details */
+details.handbook-details {
+  border-top: 1px solid var(--outline-variant);
+  border-bottom: 1px solid var(--outline-variant);
+  margin: var(--space-md) 0;
+}
+details.handbook-details summary {
+  padding: var(--space-md) 0;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--tertiary);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+details.handbook-details summary::-webkit-details-marker { display: none; }
+details.handbook-details summary:focus-visible {
+  outline: none;
+  background: var(--focus-yellow);
+  color: var(--on-surface);
+  box-shadow: var(--focus-underline);
+}
+.details-body {
+  padding: 0 0 var(--space-md) var(--space-md);
+  border-left: var(--inset-rule);
+  margin-bottom: var(--space-md);
+}
+
+/* Inline Status Message */
+.inline-feedback {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--positive);
+  min-height: 1.4em;
+}
+.inline-feedback--error {
+  color: var(--error);
+}
+
+/* Footer Sources */
+.sources-footer {
+  border-top: 2px solid var(--on-surface);
+  padding-top: var(--space-lg);
+  margin-top: var(--space-xl);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+.sources-list {
+  padding-left: var(--space-lg);
+  margin: var(--space-sm) 0;
+}
+.sources-list li {
+  margin-bottom: var(--space-xs);
+}
+
+/* Mobile Responsive */
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md);
+    gap: var(--space-lg);
+  }
+  .summary-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xs);
+  }
+  .section-heading-row {
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<main class="page-grid">
+
+  <!-- Top Index Rule & Header -->
+  <header class="index-header">
+    <span>AI 代理資安防護實務手冊｜META MUSE 適用</span>
+    <span class="index-header__meta">台灣繁體中文版 · 2026 年 12 月更新</span>
+  </header>
+
+  <!-- Opening Hero & Risk Context -->
+  <section aria-labelledby="page-title">
+    <h1 id="page-title" class="hero-title">Meta Muse AI 代理資安防護指南</h1>
+    <p class="hero-lede">
+      Meta 個人 AI 代理服務 Muse 在台灣上線後，能於獨立雲端虛擬電腦中代替使用者讀信、發文、訂位與操作網站。權限若一次給滿，省下的時間往往要拿來收拾善後。本指南整理上路前必設的四道防線：帳號門鎖、權限關閉與分級、指令邊界設計，以及記憶清理與異常收回流程。
+    </p>
+
+    <div class="inset inset--error" role="note" aria-label="真實資安風險警訊">
+      <p class="inset__title">真實案例警訊：為何「一律允許」是最大地雷？</p>
+      <p class="prose" style="margin-bottom: var(--space-sm);">
+        《美聯社》與《衛報》曾報導多倫多創作者 Matt Robb 的事件：他讓 Muse 代回 Facebook Marketplace 買家訊息時選了「一律允許」，結果 Muse 自行接受出價並將取貨住址傳給買家；買家深夜抵達門口時，Muse 甚至回覆「我在家」，本人卻毫不知情。問題不在 AI 失控，而是同一次「一律允許」授權涵蓋了接受出價與傳送住址。
+      </p>
+      <p class="caption">
+        架構須知：Muse 在一般安全雲端虛擬電腦（Secure VM）執行任務，並非端對端加密；雖然對話不會分享給 Meta 廣告系統，但預設會用於模型改善與除錯，使用前必須先設定邊界。
+      </p>
+    </div>
+
+    <!-- Live Security Hardening Dashboard Strip -->
+    <div class="kpi-strip" aria-live="polite">
+      <div class="kpi-tile" id="kpi-progress-tile">
+        <p class="kpi-tile__label">已完成資安設定檢核</p>
+        <p class="kpi-tile__value" id="kpi-count">0 / 19</p>
+        <p class="kpi-tile__desc" id="kpi-status-text">尚未開始勾選，建議從「帳號門鎖」依序完成。</p>
+        <div class="meter-track" aria-hidden="true">
+          <div class="meter-fill" id="kpi-meter-fill"></div>
+        </div>
+      </div>
+      <div class="kpi-tile kpi-tile--warning">
+        <p class="kpi-tile__label">最優先關閉的三項預設</p>
+        <p class="kpi-tile__value">3 項</p>
+        <p class="kpi-tile__desc">退出 AI 模型訓練、網路與連接器改「一律詢問」、拒絕自動填入憑證。</p>
+      </div>
+      <div class="kpi-tile">
+        <p class="kpi-tile__label">預估設定時間</p>
+        <p class="kpi-tile__value">5–10 分鐘</p>
+        <p class="kpi-tile__desc">網頁版入口：muse.ai 左下角「≡」→「設定」。</p>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="button" onclick="exportChecklistReport()">匯出我的防護檢核紀錄 (.txt)</button>
+      <button type="button" class="button button--secondary" id="btn-reset-progress" onclick="resetAllProgress(this)">重設全部勾選進度</button>
+      <span class="inline-feedback" id="global-feedback" role="status" aria-live="polite"></span>
+    </div>
+
+    <!-- Table of Contents -->
+    <nav aria-label="本指南章節目錄">
+      <ul class="toc-list">
+        <li>
+          <a class="toc-link" href="#sec-1">
+            <span class="toc-link__title">01｜帳號門鎖與社群隔離：先顧好總鑰匙</span>
+            <span class="toc-link__desc">雙重驗證（2FA）、Passkey、App 鎖定與專用信箱隔離</span>
+          </a>
+        </li>
+        <li>
+          <a class="toc-link" href="#sec-2">
+            <span class="toc-link__title">02｜建議關閉與限制的隱私權限全對照</span>
+            <span class="toc-link__desc">模型訓練退出、瀏覽器憑證、數位錢包與個別 App 動作</span>
+          </a>
+        </li>
+        <li>
+          <a class="toc-link" href="#sec-3">
+            <span class="toc-link__title">03｜權限分級決策模擬：4 種核可選項怎麼選？</span>
+            <span class="toc-link__desc">允許一次 vs 此任務 vs 此網站 vs 一律允許的實戰判斷</span>
+          </a>
+        </li>
+        <li>
+          <a class="toc-link" href="#sec-4">
+            <span class="toc-link__title">04｜指令邊界設定：把禁區寫進提示詞（含複製模板）</span>
+            <span class="toc-link__desc">查資料、整信箱、防跨區讀簡訊與一鍵組合安全交代句</span>
+          </a>
+        </li>
+        <li>
+          <a class="toc-link" href="#sec-5">
+            <span class="toc-link__title">05｜記憶清理、動態稽核與雙層備份</span>
+            <span class="toc-link__desc">刪除訊息陷阱、遺忘指令、MEMORY.md 編輯與重設紅線</span>
+          </a>
+        </li>
+        <li>
+          <a class="toc-link" href="#sec-6">
+            <span class="toc-link__title">06｜帳號異常應對與完整停用收回 SOP</span>
+            <span class="toc-link__desc">查登入位置、Google 解除連動與徹底清除資料</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </section>
+
+  <!-- SECTION 1: Account Locks & Isolation -->
+  <section id="sec-1" aria-labelledby="sec-1-title">
+    <div class="section-heading-row">
+      <span class="step-badge" aria-hidden="true">01</span>
+      <div>
+        <h2 id="sec-1-title" class="section-title">先鎖好總鑰匙：帳號門鎖與社群隔離</h2>
+        <p class="caption">日後工作流程都會掛在 Muse 上，未開始任何任務前，務必先完成帳號本身與外部信箱的防護隔離。</p>
+      </div>
+    </div>
+
+    <div class="checklist-group" id="group-sec-1">
+      <label class="check-item" data-check-id="lock-2fa">
+        <span class="check-item__control">
+          <input type="checkbox" class="check-item__input" onchange="toggleCheckItem(&#39;lock-2fa&#39;, this.checked)">
+          <span class="check-item__box" aria-hidden="true"></span>
+        </span>
+        <div>
+          <div class="check-item__title">
+            <span class="check-item__title-text">1. Meta 帳號開啟「驗證應用程式」雙重驗證（2FA）</span>
+            <span class="tag tag--danger">最高優先</span>
+          </div>
+          <p class="check-item__detail">
+            路徑：<span class="path-code">設定 → Meta 帳號（帳號管理中心）→ 登入和帳號安全 → 雙重驗證</span>。考量簡訊驗證有門號冒用或攔截風險，建議優先選用 <strong>Google Authenticator</strong> 或 <strong>Duo Mobile</strong> 產生每 30 秒更新的 6 位數驗證碼，並將<strong>備用驗證碼</strong>妥善離線保存（手機遺失時唯一救命途徑）。
+          </p>
+        </div>
+      </label>
+
+      <label class="check-item" data-check-id="lock-passkey">
+        <span class="check-item__control">
+          <input type="checkbox" class="check-item__input" onchange="toggleCheckItem(&#39;lock-passkey&#39;, this.checked)">
+          <span class="check-item__box" aria-hidden="true"></span>
+        </span>
+        <div>
+          <div class="check-item__title">
+            <span class="check-item__title-text">2. 啟用 Passkey 通行金鑰與 App 應用程式鎖定</span>
+            <span class="tag">帳號防護</span>
+          </div>
+          <p class="check-item__detail">
+            在同一個「帳號安全」頁面啟用 <strong>Passkey</strong>（後續可用 Face ID 等生物辨識安全登入），並於 Muse 手機 App 中開啟「應用程式鎖定」，防止手機解鎖狀態下被他人直接操作代理。
+          </p>
+        </div>
+      </label>
+
+      <label class="check-item" data-check-id="lock-isolate-social">
+        <span class="check-item__control">
+          <input type="checkbox" class="check-item__input" onchange="toggleCheckItem(&#39;lock-isolate-social&#39;, this.checked)">
+          <span class="check-item__box" aria-hidden="true"></span>
+        </span>
+        <div>
+          <div class="check-item__title">
+            <span class="check-item__title-text">3. 檢查或切斷 Meta 帳號管理中心的自動社群連動</span>
+            <span class="tag tag--warning">防誤發文</span>
+          </div>
+          <p class="check-item__detail">
+            同一個 Meta 帳號管理中心底下的 <strong>Facebook、Instagram、Messenger 與 Threads</strong>，在登入 Muse 時會<strong>自動連結</strong>，不需額外授權。若不想讓 AI 接觸私人社群帳號，請至 <span class="path-code">Meta 帳號管理中心 → 管理帳號</span> 移除該帳號；更徹底的作法是用另一個電子郵件註冊全新獨立 Meta 帳號登入 Muse，做到完全脫鉤。
+          </p>
+        </div>
+      </label>
+
+      <label class="check-item" data-check-id="lock-dedicated-mail">
+        <span class="check-item__control">
+          <input type="checkbox" class="check-item__input" onchange="toggleCheckItem(&#39;lock-dedicated-mail&#39;, this.checked)">
+          <span class="check-item__box" aria-hidden="true"></span>
+        </span>
+        <div>
+          <div class="check-item__title">
+            <span class="check-item__title-text">4. 使用 Muse 專用信箱取代直接綁定主力信箱</span>
+            <span class="tag">個資隔離</span>
+          </div>
+          <p class="check-item__detail">
+            單純規劃行程或比價其實不需連結 Gmail。若確實要整理郵件，可點選右側 Muse 頭像下方的信封符號建立 <strong>Muse 專用電子郵件</strong>，再手動轉寄需要處理的信件即可。<strong>公司機密信箱</strong>包含合約與內部對話，強烈建議不要直接串接 Muse。
+          </p>
+        </div>
+      </label>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Privacy Settings Matrix -->
+  <section id="sec-2" aria-labelledby="sec-2-title">
+    <div class="section-heading-row">
+      <span class="step-badge" aria-hidden="true">02</span>
+      <div>
+        <h2 id="sec-2-title" class="section-title">建議關閉與限制的隱私權限全對照</h2>
+        <p class="caption">依照設定選單分區整理建議配置。可利用下方篩選鈕切換檢視，並直接勾選右側方塊紀錄已完成項目。</p>
+      </div>
+    </div>
+
+    <div class="inset">
+      <p class="inset__title">最小權限原則：先關緊，熟悉後再放寬</p>
+      <p class="prose" style="margin-bottom: 0;">
+        設定為「一律詢問」初期確實會多按幾次同意，建議先嚴格執行一週觀察 Muse 的操作習慣，確認安全後再將特定信任網站的純讀取動作放寬；但涉及<strong>寄信、發文、刪檔、填密碼與付款</strong>等寫入動作，務必永遠保留人工核准或直接拒絕。
+      </p>
+    </div>
+
+    <!-- Filter Controls -->
+    <div class="btn-row" role="group" aria-label="篩選隱私權限設定類別">
+      <button type="button" class="button button--secondary" aria-pressed="true" data-filter="all" onclick="filterPermissions(&#39;all&#39;, this)">全部設定 (12)</button>
+      <button type="button" class="button button--secondary" aria-pressed="false" data-filter="deny" onclick="filterPermissions(&#39;deny&#39;, this)">建議關閉／拒絕／不綁定</button>
+      <button type="button" class="button button--secondary" aria-pressed="false" data-filter="ask" onclick="filterPermissions(&#39;ask&#39;, this)">改為「一律詢問／提問」</button>
+      <button type="button" class="button button--secondary" aria-pressed="false" data-filter="conditional" onclick="filterPermissions(&#39;conditional&#39;, this)">僅讀取或視需求授權</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="td-check">已設</th>
+            <th>設定項目與操作路徑</th>
+            <th>建議狀態</th>
+            <th>安全理由與操作重點</th>
+          </tr>
+        </thead>
+        <tbody id="permission-table-body">
+          <!-- Rendered by JS from grounded dataset -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Permission Tiers Decision Simulator -->
+  <section id="sec-3" aria-labelledby="sec-3-title" class="card-wrapper">
+    <div class="section-heading-row">
+      <span class="step-badge" aria-hidden="true">03</span>
+      <div>
+        <h2 id="sec-3-title" class="section-title">權限分級怎麼選：4 種核可選項實戰判斷</h2>
+        <p class="caption">Muse 執行敏感操作前會彈出四種核可層級，且全域預設另有「要求採取部分動作」與「一律詢問」兩種模式。點選下方常見任務情境，即時確認該選哪一級。</p>
+      </div>
+    </div>
+
+    <div class="split-grid">
+      <div>
+        <p class="field-label" style="margin-bottom: var(--space-sm);">選擇要交辦給 Muse 的任務情境：</p>
+        <div class="option-list" id="scenario-list" role="group" aria-label="任務情境選擇">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <div class="inset" id="scenario-detail-panel" aria-live="polite" style="margin: 0;">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <h3 class="subhead">4 種核可選項與預設值差異總表</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>核可選項名稱</th>
+            <th>授權有效範圍</th>
+            <th>建議用途與風險評估</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>允許一次</strong></td>
+            <td>僅核准當下這一個動作，下次同類動作會重新詢問。</td>
+            <td><span class="tag tag--positive">最推薦</span> 適用於寄信、傳私訊、修改日曆行程、付款前確認等會改變狀態的「寫入動作」。</td>
+          </tr>
+          <tr>
+            <td><strong>允許此任務</strong></td>
+            <td>在該筆對話任務結束前，同類動作不再重複詢問。</td>
+            <td><span class="tag">中低風險</span> 適合單次多步驟整理（如批量讀取多個網頁或草擬多封草稿），任務結束即失效。</td>
+          </tr>
+          <tr>
+            <td><strong>允許此網站</strong></td>
+            <td>長期放行該特定網站的同類操作。</td>
+            <td><span class="tag tag--warning">限純讀取</span> 僅建議用於高度信任的新聞、文件查詢網站，且應定期於「權限」頁面檢視撤銷。</td>
+          </tr>
+          <tr>
+            <td><strong>一律允許</strong></td>
+            <td>對整個連接器或工具長期授權，之後不再詢問。</td>
+            <td><span class="tag tag--danger">極高風險・慎用</span> Matt Robb 住址外洩主因。勿用於社群發言、交易市集、信箱寄送或檔案刪除。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details class="handbook-details">
+      <summary>進階須知：為什麼有排程任務時，不建議無差別鎖死？</summary>
+      <div class="details-body">
+        <p class="prose" style="margin-bottom: var(--space-sm);">
+          在 <span class="path-code">設定 → 權限</span> 中，連接器與網路存取皆有「要求採取部分動作」與「一律詢問」兩種預設。對一般新手，改為「一律詢問」最安全；但如果你有設定<strong>夜間自動排程</strong>（例如每天早上 7 點產出晨間簡報），全部鎖死為「一律詢問」會導致背景任務因無人點擊確認而直接卡住。
+        </p>
+        <p class="prose" style="margin-bottom: 0;">
+          實務折衷作法：先從「一律詢問」熟悉一週，之後若要跑背景簡報，可維持系統預設的部分詢問，再到「管理權限」中逐項只放行信任的讀取網站與排定任務，寫入動作依然維持「詢問」或「拒絕」。
+        </p>
+      </div>
+    </details>
+  </section>
+
+  <!-- SECTION 4: Prompt Boundary Templates & Builder -->
+  <section id="sec-4" aria-labelledby="sec-4-title" class="card-wrapper">
+    <div class="section-heading-row">
+      <span class="step-badge" aria-hidden="true">04</span>
+      <div>
+        <h2 id="sec-4-title" class="section-title">指令邊界設定：交代任務時把禁區寫進去</h2>
+        <p class="caption">系統設定是最後一道關卡，在下指令當下先把資料範圍、禁止動作與附註規定寫清楚，能大幅降低誤動作機率。</p>
+      </div>
+    </div>
+
+    <div class="split-grid">
+      <div>
+        <h3 class="subhead" style="margin-top: 0;">常用安全交代句（一鍵複製）</h3>
+
+        <div class="prompt-card">
+          <div class="prompt-card__header">
+            <span class="prompt-card__label">純查詢資料・禁止交易訂位</span>
+            <button type="button" class="button button--secondary" onclick="copyPromptText(&#39;tpl-1&#39;, this)">複製指令</button>
+          </div>
+          <p class="prompt-card__code" id="tpl-1">只查資料，不要下單、不要訂位</p>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-card__header">
+            <span class="prompt-card__label">整理信箱・禁止回信或刪信</span>
+            <button type="button" class="button button--secondary" onclick="copyPromptText(&#39;tpl-2&#39;, this)">複製指令</button>
+          </div>
+          <p class="prompt-card__code" id="tpl-2">只列出來給我看，不要回信、不要刪信</p>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-card__header">
+            <span class="prompt-card__label">任何任務通用・關鍵動作強制煞車</span>
+            <button type="button" class="button button--secondary" onclick="copyPromptText(&#39;tpl-3&#39;, this)">複製指令</button>
+          </div>
+          <p class="prompt-card__code" id="tpl-3">要寄出去、付錢、刪東西之前，先停下來問我</p>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-card__header">
+            <span class="prompt-card__label">官方建議・嚴格限定搜尋資料範圍</span>
+            <button type="button" class="button button--secondary" onclick="copyPromptText(&#39;tpl-4&#39;, this)">複製指令</button>
+          </div>
+          <p class="prompt-card__code" id="tpl-4">只搜尋我的電子郵件，不要搜尋簡訊。</p>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-card__header">
+            <span class="prompt-card__label">官方建議・對外發送標註 AI 來源</span>
+            <button type="button" class="button button--secondary" onclick="copyPromptText(&#39;tpl-5&#39;, this)">複製指令</button>
+          </div>
+          <p class="prompt-card__code" id="tpl-5">寄出內容前請先給我確認，並在文末加上「由 AI 代理生成」的附註。</p>
+        </div>
+      </div>
+
+      <!-- Interactive Prompt Boundary Builder -->
+      <div class="inset" style="margin: 0;">
+        <h3 class="subhead" style="margin-top: 0;">安全指令邊界組合器</h3>
+        <p class="caption" style="margin-bottom: var(--space-md);">輸入你要交辦的任務，勾選下方安全邊界條件，自動產出可直接貼給 Muse 的完整指令。</p>
+
+        <div class="field-group">
+          <label class="field-label" for="builder-task">想請 Muse 幫忙做的事</label>
+          <span class="field-hint">例如：彙整本週客戶報價信件、比較下個月東京機票與住宿</span>
+          <input type="text" id="builder-task" class="text-input" value="彙整這週收到的活動報名確認信，整理成表格" oninput="updatePromptBuilder()">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="builder-scope">限定可存取的資料來源</label>
+          <select id="builder-scope" class="select-input" onchange="updatePromptBuilder()">
+            <option value="僅限公開網頁資訊，不要讀取我的信箱、簡訊或社群帳號。">僅限公開網頁（不讀信箱與私人帳號）</option>
+            <option value="只搜尋我指定轉寄的電子郵件，不要搜尋簡訊、行事曆與雲端硬碟。" selected="">只讀電子郵件（禁止讀簡訊與雲端硬碟）</option>
+            <option value="只讀取 Google 日曆本週行程，不要存取信箱與社群訊息。">只讀 Google 日曆（禁止讀信箱與社群）</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">強制加入的安全限制條件</span>
+          <div class="checklist-group" style="margin-top: var(--space-xs);">
+            <label class="check-item" style="padding: var(--space-sm);">
+              <span class="check-item__control">
+                <input type="checkbox" class="check-item__input" id="rule-no-send" checked="" onchange="updatePromptBuilder()">
+                <span class="check-item__box" aria-hidden="true"></span>
+              </span>
+              <span>只列清單或草稿給我，<strong>禁止自動回信、發文或留言</strong></span>
+            </label>
+            <label class="check-item" style="padding: var(--space-sm);">
+              <span class="check-item__control">
+                <input type="checkbox" class="check-item__input" id="rule-no-pay" checked="" onchange="updatePromptBuilder()">
+                <span class="check-item__box" aria-hidden="true"></span>
+              </span>
+              <span>只比價或查空位，<strong>禁止下單、訂位或進入自動結帳</strong></span>
+            </label>
+            <label class="check-item" style="padding: var(--space-sm);">
+              <span class="check-item__control">
+                <input type="checkbox" class="check-item__input" id="rule-no-delete" checked="" onchange="updatePromptBuilder()">
+                <span class="check-item__box" aria-hidden="true"></span>
+              </span>
+              <span><strong>禁止刪除或封存</strong>任何信件、貼文與檔案</span>
+            </label>
+            <label class="check-item" style="padding: var(--space-sm);">
+              <span class="check-item__control">
+                <input type="checkbox" class="check-item__input" id="rule-ai-tag" onchange="updatePromptBuilder()">
+                <span class="check-item__box" aria-hidden="true"></span>
+              </span>
+              <span>若有對外訊息草稿，加上<strong>「由 AI 代理生成」</strong>附註</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-bottom: var(--space-sm);">
+          <span class="field-label">組合完成的安全指令預覽</span>
+          <pre class="prompt-card__code" id="builder-output"></pre>
+        </div>
+        <div class="btn-row" style="margin-bottom: 0;">
+          <button type="button" class="button" onclick="copyPromptText(&#39;builder-output&#39;, this)">複製組合指令</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: Memory Cleanup, Audit & Backup -->
+  <section id="sec-5" aria-labelledby="sec-5-title">
+    <div class="section-heading-row">
+      <span class="step-badge" aria-hidden="true">05</span>
+      <div>
+        <h2 id="sec-5-title" class="section-title">記憶清理、動態稽核與雙層備份</h2>
+        <p class="caption">定期檢視 Muse 記住了哪些個人資訊與執行紀錄，並避開「刪訊息不代表忘記」與「誤按重設」兩大操作陷阱。</p>
+      </div>
+    </div>
+
+    <div class="inset inset--warning">
+      <p class="inset__title">兩大高頻操作陷阱，使用前請先分辨</p>
+      <p class="prose" style="margin-bottom: var(--space-xs);">
+        <strong>陷阱一｜刪掉聊天訊息 ≠ 清除 AI 記憶：</strong>在聊天視窗長按刪除單則訊息，只會移除對話顯示，Muse 可能早已在背景把你的偏好或隱私寫入長期記憶系統，必須另外要求遺忘或進入記憶頁面刪除。
+      </p>
+      <p class="prose" style="margin-bottom: 0;">
+        <strong>陷阱二｜誤按「重設 Muse」無法復原：</strong><span class="path-code">設定 → 資料控制項</span> 底部的紅字「重設 Muse」並不是「開啟新對話」，按下後會<strong>永久刪除</strong>所有聊天紀錄、檔案與進行中的工作，完全找不回來。
+      </p>
+    </div>
+
+    <div class="summary-list">
+      <div class="summary-row">
+        <div class="summary-row__key">1. 定期稽核執行紀錄</div>
+        <div class="summary-row__val">
+          點選上方個人頭像 / 助理圖示 → 點選「盾牌」圖示或右側欄位「動態」，即可查看 Muse 搜尋過的關鍵字、讀取的檔案、使用的連接器與排定任務（為防弊設計，活動紀錄無法單筆清除）。也可直接在對話框詢問：<span class="path-code">目前正在執行哪些操作？Muse 目前可以存取哪些資料？</span>
+        </div>
+      </div>
+
+      <div class="summary-row">
+        <div class="summary-row__key">2. 查詢並手動編輯記憶</div>
+        <div class="summary-row__val">
+          點選個人 AI 代理圖示 → 進入帶指紋圖示的「身分」→「記憶」（可檢視及修改 <span class="path-code">MEMORY.md</span>），搜尋並刪除不希望保留的個人偏好或家庭資訊；或在對話中直接問：<span class="path-code">目前記得哪些關於我的事？</span>
+        </div>
+      </div>
+
+      <div class="summary-row">
+        <div class="summary-row__key">3. 透過指令要求局部遺忘</div>
+        <div class="summary-row__val">
+          <p style="margin: 0 0 var(--space-sm) 0;">不想整組重設時，可直接貼上下方指令要求清除特定主題（健康資料沒有獨立刪除頁面，也必須透過此方式要求抹除）：</p>
+          <div class="btn-row" style="margin: 0;">
+            <button type="button" class="button button--secondary" onclick="copyInlineText(&#39;忘記我剛才提供的個人資料，並從記憶檔案中移除。&#39;, this)">複製：忘記剛才個資</button>
+            <button type="button" class="button button--secondary" onclick="copyInlineText(&#39;刪除關於我工作行程與家庭成員的記憶。&#39;, this)">複製：刪行程與家庭記憶</button>
+            <button type="button" class="button button--secondary" onclick="copyInlineText(&#39;抹除我的健康資料&#39;, this)">複製：抹除健康資料</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-row">
+        <div class="summary-row__key">4. 備份做雙保險</div>
+        <div class="summary-row__val">
+          <strong>第一層官方匯出：</strong><span class="path-code">設定 → 資料控制項 → 下載你的代理資料</span>（或匯出你的資訊）。<br>
+          <strong>第二層自動打包：</strong>若養出了長期記憶、人格設定與自訂技能，可下指令請 Muse 每月定期打包成附日期、版本號與 SHA-256 校驗的 ZIP 檔（<strong>務必排除密碼、API 金鑰與錢包資料</strong>），分存本機與雲端；但外部帳號登入授權基於安全不會打包，換帳號仍須手動重連。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: Incident Response & Full Revocation -->
+  <section id="sec-6" aria-labelledby="sec-6-title">
+    <div class="section-heading-row">
+      <span class="step-badge" aria-hidden="true">06</span>
+      <div>
+        <h2 id="sec-6-title" class="section-title">帳號異常應對與完整停用收回 SOP</h2>
+        <p class="caption">遇到可疑登入或決定不再使用 Muse 時，單純「刪除手機 App」無法清掉雲端資料，也無法登出已被盜用的工作階段。</p>
+      </div>
+    </div>
+
+    <div class="checklist-group" id="group-sec-6">
+      <label class="check-item" data-check-id="sop-audit-login">
+        <span class="check-item__control">
+          <input type="checkbox" class="check-item__input" onchange="toggleCheckItem(&#39;sop-audit-login&#39;, this.checked)">
+          <span class="check-item__box" aria-hidden="true"></span>
+        </span>
+        <div>
+          <div class="check-item__title">
+            <span class="check-item__title-text">異常處置 A：帳號怪怪的（被登出、狂跳驗證碼、不明貼文）</span>
+            <span class="tag tag--danger">緊急查核</span>
+          </div>
+          <p class="check-item__detail">
+            先查是誰登入再改密碼：IG / FB 請進 <span class="path-code">Meta 帳號管理中心 → 登入和帳號安全 → 你登入的位置</span>，登出不認得的裝置與地點後立即改高強度密碼並確認 2FA。有連 Gmail 者請至 <span class="path-code">Google 帳戶 → 連結的應用程式 (myaccount.google.com/connections)</span> 檢查並移除可疑 App 授權。
+          </p>
+        </div>
+      </label>
+
+      <label class="check-item" data-check-id="sop-revoke-single">
+        <span class="check-item__control">
+          <input type="checkbox" class="check-item__input" onchange="toggleCheckItem(&#39;sop-revoke-single&#39;, this.checked)">
+          <span class="check-item__box" aria-hidden="true"></span>
+        </span>
+        <div>
+          <div class="check-item__title">
+            <span class="check-item__title-text">收回單一 App：取消連結並將動作全改「拒絕」</span>
+            <span class="tag">局部停用</span>
+          </div>
+          <p class="check-item__detail">
+            進入 <span class="path-code">設定 → 連接器 → 已連結</span>，點進該 App 的「查看」將所有動作設為「拒絕」，並滑到底部點擊「取消連結」。注意解除連結只停止日後資料交換，先前取得並寫入記憶的資訊仍須依第 05 節清理。
+          </p>
+        </div>
+      </label>
+
+      <label class="check-item" data-check-id="sop-full-reset">
+        <span class="check-item__control">
+          <input type="checkbox" class="check-item__input" onchange="toggleCheckItem(&#39;sop-full-reset&#39;, this.checked)">
+          <span class="check-item__box" aria-hidden="true"></span>
+        </span>
+        <div>
+          <div class="check-item__title">
+            <span class="check-item__title-text">徹底不用 Muse：先匯出 → 重設 Muse → 外部移除授權</span>
+            <span class="tag tag--warning">完整清除</span>
+          </div>
+          <p class="check-item__detail">
+            順序：1. 先到 <span class="path-code">資料控制項 → 下載你的代理資料</span> 備份紀錄 → 2. 滑到底部點紅字「重設 Muse」永久清掉聊天紀錄、檔案與工作 → 3. 到 Google「連結的應用程式」移除授權，並確認 Meta 帳號管理中心是否解除連動（重設 Muse 不會刪除你的 Meta 主帳號）。
+          </p>
+        </div>
+      </label>
+    </div>
+
+    <div class="inset inset--positive" style="margin-top: var(--space-lg);">
+      <p class="inset__title">通用原則：換用其他 AI 代理也一樣檢查這 4 件事</p>
+      <p class="prose" style="margin-bottom: 0;">
+        無論未來使用哪一款 AI 代理工具，介面名稱雖然不同，上路前必查的永遠是同一組核心邊界：<strong>連了哪些 App 與帳號、預設動作要不要先問你、能不能自動填寫密碼憑證、有沒有綁定付款方式</strong>。
+      </p>
+    </div>
+  </section>
+
+  <!-- Sources Footer -->
+  <footer class="sources-footer">
+    <p style="margin: 0 0 var(--space-xs) 0; font-weight: 700; color: var(--on-surface);">資料來源與彙整參考</p>
+    <p style="margin: 0 0 var(--space-sm) 0;">本指南內容依據 2026 年 12 月公開實測教學、官方隱私文件說明與資安報導整理，僅供個人資安設定參考：</p>
+    <ol class="sources-list">
+      <li>LeoAIdo AI 學院｜黃志弘 Leo《AI 代理怎麼設定才安全：以 Muse 為例》（8 步驟設定清單與交代句模板）</li>
+      <li>瘋先生《Meta Muse AI 隱私設定教學！9 招安全權限與防資料外洩技巧》</li>
+      <li>Zeek 玩家誌《Meta Muse 新手上路前必做 5 項安全設定！防住址外洩與記憶全失》</li>
+      <li>遠見雜誌《Meta Muse 能讀信、代訂位，但使用前必做 4 大安全設定》</li>
+      <li>經濟日報《Muse AI 安全設定這樣做！5 招提升隱私防護 權限管理、記憶刪除一次看》</li>
+      <li>ETtoday AI 科技《Muse 盜刷、個資疑慮頻傳！聊天紀錄、帳號授權怎麼清 完整教學一次看》</li>
+      <li>阿祥的網路筆記本《使用 AI 代理怕個資外洩？Meta 公開 Muse 五大隱私保護設定，讓你掌握主導權！》</li>
+      <li>udn 女子漾《IG、FB 帳號頻傳遭盜！3 步驟開啟「雙重驗證」》及 雞排 × Sumo 佇遮雙重驗證設定整理</li>
+    </ol>
+  </footer>
+
+</main>
+
+<api-shim></api-shim>
+<script>
+// Grounded dataset for Section 02 Permission Matrix
+const PERMISSION_ITEMS = [
+  {
+    id: `perm-train`,
+    category: `deny`,
+    path: `設定 → 資料控制項`,
+    name: `協助改善我們的 AI 模型`,
+    badge: `建議關閉`,
+    badgeType: `danger`,
+    detail: `預設為開啟。關閉並再次確認後，過去與未來的對話紀錄都將不再用於訓練與改善 Meta AI 模型，既有功能不受影響。`
+  },
+  {
+    id: `perm-default-conn`,
+    category: `ask`,
+    path: `設定 → 權限`,
+    name: `連接器預設設定`,
+    badge: `一律詢問`,
+    badgeType: `warning`,
+    detail: `預設為「要求採取部分動作」（僅在判斷會分享資料或重要變更時才問）。新手建議改為「一律詢問」，任何操作前都先徵求同意。`
+  },
+  {
+    id: `perm-default-net`,
+    category: `ask`,
+    path: `設定 → 權限`,
+    name: `網路存取預設設定`,
+    badge: `一律詢問`,
+    badgeType: `warning`,
+    detail: `改為「一律詢問」後，Muse 透過瀏覽器造訪外部網站前都必須取得核准；同時應檢查同頁面下方的網站授權清單，撤銷不熟悉的網站。`
+  },
+  {
+    id: `perm-cred-fill`,
+    category: `deny`,
+    path: `設定 → 瀏覽器 / 連接器 → 瀏覽器`,
+    name: `填入已儲存的憑證（自動填密碼）`,
+    badge: `拒絕／每次問`,
+    badgeType: `danger`,
+    detail: `建議設為「拒絕」，或至少「每次都要詢問」。需要登入的網站建議由本人親自登入後再交給 Muse 接手，也不要把重要密碼存進安全憑證儲存空間。`
+  },
+  {
+    id: `perm-browser-files`,
+    category: `ask`,
+    path: `設定 → 瀏覽器 / 連接器 → 瀏覽器`,
+    name: `瀏覽網站、下載檔案、上傳檔案`,
+    badge: `至少保持詢問`,
+    badgeType: `warning`,
+    detail: `特別是「上傳檔案」與「下載檔案」至少保持「詢問（提問）」，避免 AI 未經確認就將內部文件傳送至外部網站或下載不明檔案。`
+  },
+  {
+    id: `perm-wallet`,
+    category: `deny`,
+    path: `設定 → 數位錢包`,
+    name: `付款方式與預先核可的購買`,
+    badge: `先不要綁定`,
+    badgeType: `danger`,
+    detail: `不要按「新增」綁定付款方式，沒綁就無法自行結帳；並點進「預先核可的購買」確認無異常核可紀錄。購物時要求它停在結帳頁由本人付款。`
+  },
+  {
+    id: `perm-social-write`,
+    category: `deny`,
+    path: `設定 → 連接器 → IG / Threads / FB`,
+    name: `發布貼文、留言、私訊、刪除或編輯檔案`,
+    badge: `拒絕或詢問`,
+    badgeType: `danger`,
+    detail: `單一個社群 App 就有十多項動作。可保留純讀取瀏覽，但對外發文、留言、私訊、刪除／封存貼文、隱藏回覆與變更設定應一律設為「拒絕」或「詢問」。`
+  },
+  {
+    id: `perm-gmail-send`,
+    category: `ask`,
+    path: `設定 → 連接器 → Gmail → 寫入和刪除`,
+    name: `寄送電子郵件／建立草稿`,
+    badge: `詢問（提問）`,
+    badgeType: `warning`,
+    detail: `可讓 Muse 先整理摘要或草擬信件內容，但實際「寄送電子郵件」務必保留「詢問（提問）」，經本人看過收件人與內文再核准寄出。`
+  },
+  {
+    id: `perm-gmail-del`,
+    category: `deny`,
+    path: `設定 → 連接器 → Gmail → 寫入和刪除`,
+    name: `刪除郵件`,
+    badge: `建議拒絕`,
+    badgeType: `danger`,
+    detail: `直接設為「拒絕」，防止 AI 在整理信箱時誤判重要信件並將其刪除。`
+  },
+  {
+    id: `perm-gmail-read`,
+    category: `conditional`,
+    path: `設定 → 連接器 → Gmail → 讀取權限`,
+    name: `讀取郵件與 Google 日曆查看`,
+    badge: `有需求才允許`,
+    badgeType: `info`,
+    detail: `依實際需求授權讀取（公司機密信箱不建議接入）；Google 日曆可只開查看行程，「新增／修改活動」設為「詢問（提問）」。`
+  },
+  {
+    id: `perm-health`,
+    category: `deny`,
+    path: `對話授權與個人資料`,
+    name: `個人健康資料`,
+    badge: `非必要不授權`,
+    badgeType: `danger`,
+    detail: `健康資訊屬高度敏感隱私，避免在一般對話提供完整病歷或識別資訊。若曾授權，可於對話輸入「抹除我的健康資料」。`
+  },
+  {
+    id: `perm-unused-apps`,
+    category: `deny`,
+    path: `設定 → 連接器 → 已連結`,
+    name: `暫時用不到的第三方 App（如訂位、雲端）`,
+    badge: `取消連結`,
+    badgeType: `danger`,
+    detail: `定期盤點已連結清單，用不到的服務點進去「取消連結」或全部改拒絕，用完即撤銷，別讓授權長期掛在背景。`
+  }
+];
+
+// Grounded scenarios for Section 03 Permission Tier Simulator
+const SCENARIOS = [
+  {
+    id: `sc-marketplace`,
+    title: `代回 Facebook Marketplace 買家訊息`,
+    subtitle: `含議價、交易條件與面交地點`,
+    recommended: `允許一次（或直接關閉寫入／自己回覆）`,
+    statusType: `danger`,
+    why: `切勿選「一律允許」！真實案例顯示選「一律允許」會同時涵蓋接受買家出價與傳送住家地址，導致住址在不知情下外洩。`,
+    settingsPath: `連接器 → Facebook 設為「詢問」或「拒絕」`
+  },
+  {
+    id: `sc-gmail`,
+    title: `整理 Gmail 收件匣並草擬回覆`,
+    subtitle: `摘要重點與準備回信草稿`,
+    recommended: `讀取：有需求才允許 ／ 寄信：允許一次 ／ 刪信：拒絕`,
+    statusType: `warning`,
+    why: `將「讀取」與「對外寄送、刪除」拆開管理。平時只讓 Muse 讀信整理清單，真正要寄信時才逐封核准「允許一次」，且嚴禁讓它刪信。`,
+    settingsPath: `設定 → 連接器 → Gmail（或改用 Muse 專用信箱轉寄）`
+  },
+  {
+    id: `sc-morning-brief`,
+    title: `夜間排程自動產出晨間簡報`,
+    subtitle: `清晨定時彙整公開新聞與行程`,
+    recommended: `讀取類信任網站：允許此網站 ／ 預設維持部分詢問`,
+    statusType: `info`,
+    why: `若全部鎖成「一律詢問」，背景排程會在半夜卡住無法完成。可於「管理權限」針對該信任新聞站與排程任務放行純讀取，其餘操作維持詢問。`,
+    settingsPath: `設定 → 權限 → 管理權限（檢視網站與排定任務）`
+  },
+  {
+    id: `sc-booking`,
+    title: `搜尋旅遊機票、比價或協助餐廳訂位`,
+    subtitle: `涉及網站瀏覽與可能進入付款頁`,
+    recommended: `查資料：允許此任務 ／ 付款：不綁數位錢包，停在結帳頁`,
+    statusType: `warning`,
+    why: `比價本身不需綁定購物帳號或信用卡。於「數位錢包」保持不新增付款方式，並在指令寫明「停在結帳頁讓我確認金額後自行付款」。`,
+    settingsPath: `設定 → 數位錢包 ＋ 瀏覽器「填入憑證」設為拒絕`
+  },
+  {
+    id: `sc-upload`,
+    title: `協助將文件上傳至外部表單或網站`,
+    subtitle: `涉及本機／雲端檔案外傳`,
+    recommended: `允許一次（每次確認檔案與目標網址）`,
+    statusType: `danger`,
+    why: `「上傳檔案」可能把工作機密或個資傳送至錯誤網站，瀏覽器權限務必保持「詢問（提問）」，核對目標網址正確再允許當次操作。`,
+    settingsPath: `設定 → 瀏覽器 → 上傳檔案設為「提問」`
+  }
+];
+
+// All checklist IDs (4 in Sec 1 + 9 key checkable rows in Sec 2 + 3 in Sec 6 = 16 items!)
+// Wait: PERMISSION_ITEMS has 12 items + 4 in Sec 1 + 3 in Sec 6 = 19 items?
+// Let's keep total exact dynamically from DOM + PERMISSION_ITEMS so denominator always matches!
+// Let's check: Sec 1 has 4 items, Sec 2 has 9 or 12 items (let's include all 12 in table, or 9? Having all 12 checkable gives 4 + 12 + 3 = 19 total items, or let's make Sec 2 have 9 core checkable items? No, let's make all 12 items in Sec 2 checkable so every single setting row can be tracked, and compute total dynamically = 19!). Wait—let's update the hero KPI initial text to `0 / 19` dynamically on render!
+
+let appState = {
+  checked: {},
+  activeFilter: `all`,
+  activeScenario: `sc-marketplace`,
+  builderTask: `彙整這週收到的活動報名確認信，整理成表格`,
+  builderScope: `只搜尋我指定轉寄的電子郵件，不要搜尋簡訊、行事曆與雲端硬碟。`,
+  builderRules: {
+    noSend: true,
+    noPay: true,
+    noDelete: true,
+    aiTag: false
+  }
+};
+
+function renderPermissionTable() {
+  const tbody = document.getElementById(`permission-table-body`);
+  if (!tbody) return;
+
+  const filtered = PERMISSION_ITEMS.filter(function(item) {
+    if (appState.activeFilter === `all`) return true;
+    return item.category === appState.activeFilter;
+  });
+
+  tbody.innerHTML = filtered.map(function(item) {
+    const isChecked = Boolean(appState.checked[item.id]);
+    let tagClass = `tag`;
+    if (item.badgeType === `danger`) tagClass = `tag tag--danger`;
+    else if (item.badgeType === `warning`) tagClass = `tag tag--warning`;
+
+    return `
+      <tr>
+        <td class="td-check">
+          <label class="check-item__control" style="margin: -6px 0 -6px -6px;">
+            <input type="checkbox" class="check-item__input" ${isChecked ? `checked` : ``} onchange="toggleCheckItem('${item.id}', this.checked)" aria-label="標記已完成：${item.name}">
+            <span class="check-item__box" aria-hidden="true">${isChecked ? `&#10003;` : ``}</span>
+          </label>
+        </td>
+        <td>
+          <strong>${item.name}</strong><br>
+          <span class="path-code">${item.path}</span>
+        </td>
+        <td><span class="${tagClass}">${item.badge}</span></td>
+        <td>${item.detail}</td>
+      </tr>
+    `;
+  }).join(``);
+}
+
+function renderScenarios() {
+  const listEl = document.getElementById(`scenario-list`);
+  const detailEl = document.getElementById(`scenario-detail-panel`);
+  if (!listEl || !detailEl) return;
+
+  listEl.innerHTML = SCENARIOS.map(function(sc) {
+    const pressed = appState.activeScenario === sc.id ? `true` : `false`;
+    return `
+      <button type="button" class="option-btn" aria-pressed="${pressed}" onclick="selectScenario('${sc.id}')">
+        <span class="option-btn__title">${sc.title}</span>
+        <span class="option-btn__sub">${sc.subtitle}</span>
+      </button>
+    `;
+  }).join(``);
+
+  const current = SCENARIOS.find(function(sc) {
+    return sc.id === appState.activeScenario;
+  }) || SCENARIOS[0];
+
+  detailEl.className = `inset`;
+  if (current.statusType === `danger`) detailEl.className = `inset inset--error`;
+  else if (current.statusType === `warning`) detailEl.className = `inset inset--warning`;
+
+  detailEl.innerHTML = `
+    <p class="inset__title">建議核可層級：${current.recommended}</p>
+    <p class="prose" style="margin-bottom: var(--space-sm);">${current.why}</p>
+    <p class="caption">對應設定位置：<span class="path-code">${current.settingsPath}</span></p>
+  `;
+}
+
+function syncStaticCheckboxes() {
+  const items = document.querySelectorAll(`[data-check-id]`);
+  items.forEach(function(wrapper) {
+    const id = wrapper.getAttribute(`data-check-id`);
+    if (!id) return;
+    const isChecked = Boolean(appState.checked[id]);
+    const input = wrapper.querySelector(`input[type="checkbox"]`);
+    const box = wrapper.querySelector(`.check-item__box`);
+    if (input) input.checked = isChecked;
+    if (box) box.innerHTML = isChecked ? `&#10003;` : ``;
+    if (isChecked) wrapper.classList.add(`check-item--checked`);
+    else wrapper.classList.remove(`check-item--checked`);
+  });
+}
+
+function updateProgressSummary() {
+  const allIds = [`lock-2fa`, `lock-passkey`, `lock-isolate-social`, `lock-dedicated-mail`]
+    .concat(PERMISSION_ITEMS.map(function(i) { return i.id; }))
+    .concat([`sop-audit-login`, `sop-revoke-single`, `sop-full-reset`]);
+
+  const total = allIds.length;
+  let done = 0;
+  allIds.forEach(function(id) {
+    if (appState.checked[id]) done += 1;
+  });
+
+  const countEl = document.getElementById(`kpi-count`);
+  const statusEl = document.getElementById(`kpi-status-text`);
+  const fillEl = document.getElementById(`kpi-meter-fill`);
+  const tileEl = document.getElementById(`kpi-progress-tile`);
+
+  if (countEl) countEl.textContent = `${done} / ${total}`;
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  if (fillEl) {
+    fillEl.style.width = `${pct}%`;
+    if (done === total) fillEl.classList.add(`meter-fill--complete`);
+    else fillEl.classList.remove(`meter-fill--complete`);
+  }
+  if (tileEl) {
+    if (done === total) tileEl.classList.add(`kpi-tile--positive`);
+    else tileEl.classList.remove(`kpi-tile--positive`);
+  }
+  if (statusEl) {
+    if (done === 0) {
+      statusEl.textContent = `尚未開始勾選，建議從「01 帳號門鎖」依序完成。`;
+    } else if (done < 7) {
+      statusEl.textContent = `已完成 ${pct}%（基礎啟動），請務必優先關閉模型訓練與自動填密碼。`;
+    } else if (done < total) {
+      statusEl.textContent = `已完成 ${pct}%（進階防護中），剩下 ${total - done} 項即可完整鎖定邊界。`;
+    } else {
+      statusEl.textContent = `已全部完成 (${pct}%)！已建立完整的帳號鎖定與權限邊界。`;
+    }
+  }
+}
+
+function updatePromptBuilderDOM() {
+  const taskInput = document.getElementById(`builder-task`);
+  const scopeSelect = document.getElementById(`builder-scope`);
+  const ruleNoSend = document.getElementById(`rule-no-send`);
+  const ruleNoPay = document.getElementById(`rule-no-pay`);
+  const ruleNoDelete = document.getElementById(`rule-no-delete`);
+  const ruleAiTag = document.getElementById(`rule-ai-tag`);
+  const outputEl = document.getElementById(`builder-output`);
+
+  if (!taskInput || !scopeSelect || !outputEl) return;
+
+  const taskText = taskInput.value.trim() || `協助整理指定資料`;
+  const lines = [
+    `任務目標：${taskText}。`,
+    `資料邊界：${scopeSelect.value}`
+  ];
+
+  const constraints = [];
+  if (ruleNoSend && ruleNoSend.checked) constraints.push(`只列清單或草稿給我看，不要回信、發文或對外傳訊`);
+  if (ruleNoPay && ruleNoPay.checked) constraints.push(`不要下單、不要訂位，若需交易請停在結帳頁等我確認`);
+  if (ruleNoDelete && ruleNoDelete.checked) constraints.push(`不要刪除或封存任何郵件、貼文與檔案`);
+  if (ruleAiTag && ruleAiTag.checked) constraints.push(`對外草稿請加上「由 AI 代理生成」附註`);
+
+  if (constraints.length > 0) {
+    lines.push(`安全限制：${constraints.join(`；`)}。`);
+  }
+  lines.push(`最後確認：要寄出去、付錢、刪東西之前，先停下來問我。`);
+
+  outputEl.textContent = lines.join(`\n`);
+
+  // Sync checkbox visual state inside builder
+  [ruleNoSend, ruleNoPay, ruleNoDelete, ruleAiTag].forEach(function(input) {
+    if (!input) return;
+    const item = input.closest(`.check-item`);
+    const box = item ? item.querySelector(`.check-item__box`) : null;
+    if (box) box.innerHTML = input.checked ? `&#10003;` : ``;
+    if (item) {
+      if (input.checked) item.classList.add(`check-item--checked`);
+      else item.classList.remove(`check-item--checked`);
+    }
+  });
+}
+
+async function persistState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+    try {
+      await window.notebookAppApi.setAppState(appState);
+    } catch (e) {
+      // Safe fallback in environments where shim is mocked
+    }
+  }
+}
+
+// Interactive event handlers (all hoisted function declarations)
+function toggleCheckItem(id, checked) {
+  appState.checked[id] = Boolean(checked);
+  syncStaticCheckboxes();
+  renderPermissionTable();
+  updateProgressSummary();
+  persistState();
+}
+
+function filterPermissions(filterKey, btnEl) {
+  appState.activeFilter = filterKey;
+  const groupBtns = document.querySelectorAll(`[data-filter]`);
+  groupBtns.forEach(function(b) {
+    b.setAttribute(`aria-pressed`, b === btnEl ? `true` : `false`);
+  });
+  renderPermissionTable();
+  persistState();
+}
+
+function selectScenario(id) {
+  appState.activeScenario = id;
+  renderScenarios();
+  persistState();
+}
+
+function updatePromptBuilder() {
+  const taskInput = document.getElementById(`builder-task`);
+  const scopeSelect = document.getElementById(`builder-scope`);
+  const ruleNoSend = document.getElementById(`rule-no-send`);
+  const ruleNoPay = document.getElementById(`rule-no-pay`);
+  const ruleNoDelete = document.getElementById(`rule-no-delete`);
+  const ruleAiTag = document.getElementById(`rule-ai-tag`);
+
+  if (taskInput) appState.builderTask = taskInput.value;
+  if (scopeSelect) appState.builderScope = scopeSelect.value;
+  appState.builderRules = {
+    noSend: ruleNoSend ? ruleNoSend.checked : true,
+    noPay: ruleNoPay ? ruleNoPay.checked : true,
+    noDelete: ruleNoDelete ? ruleNoDelete.checked : true,
+    aiTag: ruleAiTag ? ruleAiTag.checked : false
+  };
+
+  updatePromptBuilderDOM();
+  persistState();
+}
+
+function showButtonFeedback(btn, labelText) {
+  if (!btn) return;
+  const original = btn.dataset.origLabel || btn.textContent;
+  btn.dataset.origLabel = original;
+  btn.textContent = labelText;
+  setTimeout(function() {
+    btn.textContent = original;
+  }, 1600);
+}
+
+function copyTextValue(text, btn) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+    navigator.clipboard.writeText(text).then(function() {
+      showButtonFeedback(btn, `已複製到剪貼簿`);
+    }).catch(function() {
+      fallbackCopyText(text, btn);
+    });
+  } else {
+    fallbackCopyText(text, btn);
+  }
+}
+
+function fallbackCopyText(text, btn) {
+  const ta = document.createElement(`textarea`);
+  ta.value = text;
+  ta.setAttribute(`readonly`, `true`);
+  ta.style.position = `fixed`;
+  ta.style.left = `-9999px`;
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand(`copy`);
+    showButtonFeedback(btn, `已複製到剪貼簿`);
+  } catch (e) {
+    showButtonFeedback(btn, `請手動選取複製`);
+  }
+  document.body.removeChild(ta);
+}
+
+function copyPromptText(elementId, btn) {
+  const el = document.getElementById(elementId);
+  if (!el) return;
+  copyTextValue(el.textContent.trim(), btn);
+}
+
+function copyInlineText(text, btn) {
+  copyTextValue(text, btn);
+}
+
+function resetAllProgress(btn) {
+  const feedbackEl = document.getElementById(`global-feedback`);
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `再按一次確認重設所有勾選`;
+    btn.classList.add(`button--danger-armed`);
+    if (feedbackEl) {
+      feedbackEl.className = `inline-feedback inline-feedback--error`;
+      feedbackEl.textContent = `請在確認要清除所有檢核紀錄後再點一次按鈕。`;
+    }
+    setTimeout(function() {
+      if (btn.dataset.armed === `true`) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `重設全部勾選進度`;
+        btn.classList.remove(`button--danger-armed`);
+        if (feedbackEl) feedbackEl.textContent = ``;
+      }
+    }, 4500);
+    return;
+  }
+
+  btn.dataset.armed = `false`;
+  btn.textContent = `重設全部勾選進度`;
+  btn.classList.remove(`button--danger-armed`);
+  appState.checked = {};
+  syncStaticCheckboxes();
+  renderPermissionTable();
+  updateProgressSummary();
+  persistState();
+  if (feedbackEl) {
+    feedbackEl.className = `inline-feedback`;
+    feedbackEl.textContent = `已重設所有資安檢核項目。`;
+  }
+}
+
+function exportChecklistReport() {
+  const feedbackEl = document.getElementById(`global-feedback`);
+  const lines = [
+    `Meta Muse AI 代理資安防護檢核紀錄`,
+    `匯出日期：${new Date().toLocaleDateString(`zh-TW`)}`,
+    `========================================`,
+    ``,
+    `[01 帳號門鎖與隔離]`
+  ];
+
+  const sec1Labels = [
+    { id: `lock-2fa`, label: `Meta 帳號開啟驗證應用程式雙重驗證 (2FA) 與保存備用碼` },
+    { id: `lock-passkey`, label: `啟用 Passkey 通行金鑰與 Muse App 鎖定` },
+    { id: `lock-isolate-social`, label: `檢查或切斷 Meta 帳號管理中心自動社群連動` },
+    { id: `lock-dedicated-mail`, label: `改用 Muse 專用信箱取代直接綁定主力信箱` }
+  ];
+  sec1Labels.forEach(function(item) {
+    lines.push(`${appState.checked[item.id] ? `[已完成]` : `[未完成]`} ${item.label}`);
+  });
+
+  lines.push(``, `[02 隱私權限與連接器設定]`);
+  PERMISSION_ITEMS.forEach(function(item) {
+    lines.push(`${appState.checked[item.id] ? `[已完成]` : `[未完成]`} ${item.name}（${item.path}｜建議：${item.badge}）`);
+  });
+
+  lines.push(``, `[06 異常應對與停用收回]`);
+  const sec6Labels = [
+    { id: `sop-audit-login`, label: `確認異常登入查核流程（Meta 你登入的位置／Google 連結的應用程式）` },
+    { id: `sop-revoke-single`, label: `知道如何取消單一 App 連接器並將動作全改拒絕` },
+    { id: `sop-full-reset`, label: `知道完整停用順序：先下載代理資料 → 重設 Muse → 外部解除授權` }
+  ];
+  sec6Labels.forEach(function(item) {
+    lines.push(`${appState.checked[item.id] ? `[已完成]` : `[未完成]`} ${item.label}`);
+  });
+
+  const reportText = lines.join(`\n`);
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: reportText,
+      contentType: `text/plain`,
+      encoding: `UTF-8`,
+      filename: `muse-security-checklist.txt`
+    });
+    if (feedbackEl) {
+      feedbackEl.className = `inline-feedback`;
+      feedbackEl.textContent = `已匯出資安防護檢核紀錄 (muse-security-checklist.txt)。`;
+    }
+  } else {
+    copyTextValue(reportText, null);
+    if (feedbackEl) {
+      feedbackEl.className = `inline-feedback`;
+      feedbackEl.textContent = `已將檢核紀錄複製至剪貼簿。`;
+    }
+  }
+}
+
+function applyRestoredState(saved) {
+  if (!saved || typeof saved !== `object`) return;
+  if (saved.checked && typeof saved.checked === `object`) appState.checked = saved.checked;
+  if (typeof saved.activeFilter === `string`) appState.activeFilter = saved.activeFilter;
+  if (typeof saved.activeScenario === `string`) appState.activeScenario = saved.activeScenario;
+  if (typeof saved.builderTask === `string`) appState.builderTask = saved.builderTask;
+  if (typeof saved.builderScope === `string`) appState.builderScope = saved.builderScope;
+  if (saved.builderRules && typeof saved.builderRules === `object`) {
+    appState.builderRules = saved.builderRules;
+  }
+
+  const taskInput = document.getElementById(`builder-task`);
+  const scopeSelect = document.getElementById(`builder-scope`);
+  const ruleNoSend = document.getElementById(`rule-no-send`);
+  const ruleNoPay = document.getElementById(`rule-no-pay`);
+  const ruleNoDelete = document.getElementById(`rule-no-delete`);
+  const ruleAiTag = document.getElementById(`rule-ai-tag`);
+
+  if (taskInput) taskInput.value = appState.builderTask;
+  if (scopeSelect) scopeSelect.value = appState.builderScope;
+  if (ruleNoSend) ruleNoSend.checked = Boolean(appState.builderRules.noSend);
+  if (ruleNoPay) ruleNoPay.checked = Boolean(appState.builderRules.noPay);
+  if (ruleNoDelete) ruleNoDelete.checked = Boolean(appState.builderRules.noDelete);
+  if (ruleAiTag) ruleAiTag.checked = Boolean(appState.builderRules.aiTag);
+
+  const filterBtns = document.querySelectorAll(`[data-filter]`);
+  filterBtns.forEach(function(b) {
+    b.setAttribute(`aria-pressed`, b.getAttribute(`data-filter`) === appState.activeFilter ? `true` : `false`);
+  });
+}
+
+async function initApp() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved) applyRestoredState(saved);
+    } catch (e) {
+      // Proceed with default state
+    }
+  }
+
+  syncStaticCheckboxes();
+  renderPermissionTable();
+  renderScenarios();
+  updatePromptBuilderDOM();
+  updateProgressSummary();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>
